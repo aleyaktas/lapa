@@ -254,6 +254,8 @@ final class TreeScene: SKScene {
             }
             var saved = UserDefaults.standard.array(forKey: TreeScene.savedKey) as? [[Double]] ?? []
             saved.append([Double(spot.x / size.width), Double(spot.y / size.height), Double(style)])
+            // Keep the tree pretty: at most 20 collected ornaments, the oldest one makes room.
+            if saved.count > 20 { saved.removeFirst(saved.count - 20) }
             UserDefaults.standard.set(saved, forKey: TreeScene.savedKey)
         } else {
             node.run(.repeatForever(sway))
@@ -262,7 +264,7 @@ final class TreeScene: SKScene {
 
     private func restoreOrnaments() {
         let saved = UserDefaults.standard.array(forKey: TreeScene.savedKey) as? [[Double]] ?? []
-        for item in saved where item.count == 3 {
+        for item in saved.suffix(20) where item.count == 3 {
             hangOrnament(at: CGPoint(x: CGFloat(item[0]) * size.width, y: CGFloat(item[1]) * size.height),
                          style: Int(item[2]), animated: false)
         }

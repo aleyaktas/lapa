@@ -19,14 +19,19 @@ enum WindowTracker {
         var result: [TrackedWindow] = []
         var seen = Set<CGWindowID>()
 
-        func add(_ info: [String: Any], requireLayer: (Int) -> Bool) {
+        func add(_ info: [String: Any], allowFullWidth: Bool, requireLayer: (Int) -> Bool) {
             guard let layer = info[kCGWindowLayer as String] as? Int, requireLayer(layer),
                   let pid = info[kCGWindowOwnerPID as String] as? pid_t, pid != me,
                   let id = info[kCGWindowNumber as String] as? CGWindowID, !seen.contains(id),
                   let boundsDict = info[kCGWindowBounds as String] as? NSDictionary,
                   let cg = CGRect(dictionaryRepresentation: boundsDict as CFDictionary) else { return }
             if let alpha = info[kCGWindowAlpha as String] as? Double, alpha < 0.05 { return }
-            if cg.width < 80 || cg.height < 50 || cg.width > screenFrame.width * 0.9 { return }
+            if cg.width < 80 || cg.height < 50 { return }
+            // Full-width app windows (a maximised browser or chat) must count, or snow from the windows behind them
+            // shows through. Only system strips (Window Server, Dock) and full-screen desktop layers are skipped.
+            let owner = info[kCGWindowOwnerName as String] as? String ?? ""
+            if owner == "Window Server" || owner == "Dock" { return }
+            if !allowFullWidth, cg.width > screenFrame.width * 0.9 { return }
             let cocoa = CGRect(x: cg.minX, y: mainHeight - cg.maxY, width: cg.width, height: cg.height)
             let local = cocoa.offsetBy(dx: -screenFrame.minX, dy: -screenFrame.minY)
             guard local.intersects(CGRect(origin: .zero, size: screenFrame.size)) else { return }
@@ -34,9 +39,9 @@ enum WindowTracker {
             result.append(TrackedWindow(id: id, frame: local))
         }
 
-        for info in list { add(info) { $0 == 0 } }
+        for info in list { add(info, allowFullWidth: true) { $0 == 0 } }
         // Desktop widgets live a level or two above the desktop icons.
-        for info in desktopList { add(info) { $0 > iconLevel && $0 <= iconLevel + 4 } }
+        for info in desktopList { add(info, allowFullWidth: false) { $0 > iconLevel && $0 <= iconLevel + 4 } }
         return result
     }
 }

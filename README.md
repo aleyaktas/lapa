@@ -8,7 +8,7 @@
 
 ## 🎁 İndir
 
-**[Lapa-1.0.dmg](../../releases/latest)**: DMG'yi aç, **Lapa**'yı **Applications** klasörüne sürükle, oradan aç.
+**[Lapa'yı indir (DMG)](../../releases/latest)**: DMG'yi aç, **Lapa**'yı **Applications** klasörüne sürükle, oradan aç.
 
 macOS 14 ve üstü, Apple Silicon ve Intel Mac'lerde çalışır.
 
@@ -32,7 +32,7 @@ Lapa menü çubuğunda bir **❄︎** olarak durur. Her şey o menüde.
 | **Kar topu** | Fareyi tıklamadan karlı bir yüzeyin üstünde yavaşça yana gezdir: kar topu yuvarlanıp büyür. Basılı tutup taşı, bırak düşsün. |
 | **Kardan adam** | Üç topu üst üste koy: bere, atkı, havuç burun gelir. |
 | **Kedi** | Fareyi üstüne getir, uyanıp sana bakar. Bir süre bilgisayara dokunmazsan ağaca gidip bir süsü yere düşürür. 🐈‍⬛ |
-| **Noel Baba** | Kar iyice birikince kızağıyla geçer, karı süpürür ve bir hediye bırakır. Hediyeye tıkla: içinden çıkan süs uçup ağaca asılır ve orada kalır. |
+| **Noel Baba** | Her 10 dakikada bir kızağıyla geçer, karı süpürür ve bir hediye bırakır. Hediyeye tıkla: içinden çıkan süs uçup ağaca asılır ve orada kalır. |
 | **Touch Bar** | Ekranın altından çıkan kar Touch Bar'a düşer. Parmağınla dokununca savrulur. |
 | **Duvar kağıdı** | *Kış duvar kağıdını kur* ile akşam dağ manzarası; *Eski duvar kağıdıma dön* ile geri alırsın. |
 

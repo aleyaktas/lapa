@@ -206,11 +206,11 @@ final class SnowScene: SKScene {
             lastPoll = currentTime
         }
         spawnSky(dt: dt)
-        // Santa only comes on his own once the snow has really piled up, and not more than every 15 minutes.
-        if nextSleigh == 0 { nextSleigh = currentTime + 900 }
-        if currentTime > nextSleigh, Int(currentTime) % 10 == 0, snowLoad() > 11 {
+        // Santa comes on his own every 10 minutes, as long as there is some snow to sweep.
+        if nextSleigh == 0 { nextSleigh = currentTime + 600 }
+        if currentTime > nextSleigh, snowLoad() > 3 {
             launchSleigh()
-            nextSleigh = currentTime + 900
+            nextSleigh = currentTime + 600
         }
         sweepWithMouse(dt: dt)
         updateSnowballs(dt: CGFloat(dt))
@@ -253,7 +253,7 @@ final class SnowScene: SKScene {
                 pile.order = idx
                 pile.dirty = true
             } else {
-                let pile = Pile(frame: w.frame, col: 3, maxHeight: 28, spillsAtEdges: true, parent: self)
+                let pile = Pile(frame: w.frame, col: 3, maxHeight: 18, spillsAtEdges: true, parent: self)
                 pile.cornerRadius = w.id == DockGeometry.surfaceID ? 18 : (w.frame.width < 400 && w.frame.height < 400 ? 22 : 14)
                 pile.order = idx
                 piles[w.id] = pile
